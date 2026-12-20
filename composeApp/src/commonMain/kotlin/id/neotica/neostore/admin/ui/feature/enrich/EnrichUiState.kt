@@ -12,12 +12,12 @@ data class EnrichUiState(
 fun AppDetailResponse.isIncomplete(): Boolean =
     developer.isNullOrBlank() ||
         category.isBlank() ||
-        description.isBlank() ||
+        description.isNullOrBlank() ||
         screenshots.isEmpty()
 
 fun AppDetailResponse.missingFields(): List<String> = buildList {
     if (developer.isNullOrBlank()) add("developer")
     if (category.isBlank()) add("category")
-    if (description.isBlank()) add("description")
+    if (description.isNullOrBlank()) add("description")
     if (screenshots.isEmpty()) add("screenshots")
 }

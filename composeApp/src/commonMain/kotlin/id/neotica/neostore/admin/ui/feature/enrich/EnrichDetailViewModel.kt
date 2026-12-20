@@ -50,7 +50,7 @@ class EnrichDetailViewModel(
                             isLoading = false,
                             app = app,
                             developer = app.developer ?: "",
-                            description = app.description,
+                            description = app.description ?: "",
                             categorySlug = app.category.ifBlank { null },
                         )
                     }

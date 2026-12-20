@@ -70,7 +70,7 @@ class DetailAppViewModel(
             _uiState.update { it.copy(
                 isLoading = false,
                 title = data.title,
-                description = data.description,
+                description = data.description ?: "",
                 categorySlug = matching?.slug ?: data.category,
                 secondaryCategorySlugs = data.categories,
                 iconUrl = data.iconUrl ?: "",
