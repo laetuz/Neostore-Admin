@@ -1,7 +1,7 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import java.util.Properties
 
-val appVersion = (System.getenv("GITHUB_REF_NAME") ?: "2.4.6").removePrefix("v")
+val appVersion = (System.getenv("GITHUB_REF_NAME") ?: "2.4.7").removePrefix("v")
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -65,7 +65,7 @@ android {
 
     defaultConfig {
         applicationId = "id.neotica.neostore.admin"
-        minSdk = 30
+        minSdk = 28
         targetSdk = 36
         versionCode = 1
         versionName = appVersion

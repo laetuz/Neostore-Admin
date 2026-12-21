@@ -1,7 +1,6 @@
 package id.neotica.neostore.admin.platform
 
 import android.content.ContentValues
-import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -21,8 +20,7 @@ actual fun exportIconToDownloads(iconBytes: ByteArray, fileName: String) {
             context.contentResolver.openOutputStream(uri)?.use { it.write(iconBytes) }
         }
     } else {
-        @Suppress("DEPRECATION")
-        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+        val dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
         if (dir != null) {
             dir.mkdirs()
             java.io.File(dir, fileName).writeBytes(iconBytes)
